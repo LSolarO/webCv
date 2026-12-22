@@ -6,7 +6,7 @@ webCv/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml          # Lint, Typecheck, Unit Tests, Build en cada PR
-│       └── cd.yml          # Deploy a Vercel (Preview en PR / Production en main)
+│       └── pipeline.yml    # Orquesta CI + deploy Vercel (Preview en PR / Production en main)
 ├── src/
 │   ├── app/                # Next.js App Router (Páginas y API Route Handlers)
 │   │   ├── api/
@@ -46,3 +46,4 @@ webCv/
 - Validación estricta de payloads en backend con `zod`.
 - Rate limiting por IP en `/api/calendar/*` para evitar abuso de la agenda.
 - Secretos de Google Calendar (`GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID`) gestionados exclusivamente mediante variables de entorno en GitHub Secrets / Vercel (nunca en el código).
+
