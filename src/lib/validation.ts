@@ -3,7 +3,7 @@ import { validateAllAnswers } from "./chatbot-flow";
 
 export const bookingSchema = z.object({
   branch: z.enum(["consulting", "hiring"]),
-  answers: z.record(z.string().max(500)),
+  answers: z.record(z.string(), z.string().max(500)),
   slotStart: z.string().datetime(),
   // Honeypot: debe venir vacío.
   website: z.string().max(0).optional(),
@@ -20,3 +20,4 @@ export function parseBooking(
   if (err) return { ok: false, error: err };
   return { ok: true, data: parsed.data };
 }
+
