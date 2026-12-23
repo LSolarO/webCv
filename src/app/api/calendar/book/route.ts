@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { summarize } from "@/lib/chatbot-flow";
+import { sendBookingEmails } from "@/lib/email";
 import {
   createEvent,
   getBusy,
@@ -57,10 +58,20 @@ export async function POST(req: Request) {
       timeZone: cfg.timeZone,
     });
 
+    const emailResult = await sendBookingEmails({
+      visitorName: who,
+      visitorEmail: answers.email.trim(),
+      summary,
+      description,
+      start: slot.start,
+      timeZone: cfg.timeZone,
+    });
+
     return NextResponse.json({
       ok: true,
       mode: isCalendarConfigured() ? "live" : "demo",
       eventId: event.id,
+      emailSent: emailResult.sent,
       start: slot.start,
       end: slot.end,
     });
