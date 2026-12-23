@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, CalendarCheck, Loader2, Send, User } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -74,6 +75,7 @@ export default function BookingChatbot() {
   const push = (...m: Msg[]) => setMessages((prev) => [...prev, ...m]);
 
   function chooseBranch(b: Branch, label: string) {
+    track("chatbot_branch", { branch: b });
     setBranch(b);
     setPhase("questions");
     setStepIdx(0);
@@ -150,6 +152,7 @@ export default function BookingChatbot() {
       }
       setBooked(slot);
       setPhase("done");
+      track("meeting_booked", { branch });
       push({
         from: "bot",
         text: "¡Listo! Tu reunión quedó agendada. Leonel compartirá los datos de contacto durante la reunión.",
